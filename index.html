@@ -1,0 +1,477 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>VATEL Robotics | Independent Robot Repair in Singapore</title>
+  <meta name="description" content="Independent repair, diagnosis and support for quadrupeds, humanoids, robot arms and service robots in Singapore.">
+  <meta name="theme-color" content="#0b1311">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&display=swap">
+  <link rel="stylesheet" href="styles.css?v=15">
+  <script>document.documentElement.classList.add("js");</script>
+  <script src="config.js?v=15"></script>
+  <script src="main.js?v=15" defer></script>
+</head>
+<body>
+  <div class="setup-banner" id="setupBanner" hidden>
+    Setup needed: add your Web3Forms key and WhatsApp number in <code>config.js</code>. Only shown on your own computer.
+  </div>
+
+  <div class="boot" id="boot" aria-hidden="true">
+    <div class="boot-inner">
+      <p class="boot-word">VATEL</p>
+      <p class="boot-line mono" id="bootLine">Initialising diagnostics</p>
+      <div class="boot-bar"><span></span></div>
+    </div>
+  </div>
+  <div class="reticle" id="reticle" aria-hidden="true"><span class="reticle-xy mono" id="reticleXY">X 0000 · Y 0000</span></div>
+
+  <div class="progress" aria-hidden="true"><span id="progressBar"></span></div>
+
+  <header class="bar" id="top">
+    <div class="bar-inner">
+      <a class="brand" href="#top" aria-label="VATEL Robotics home"><b>VATEL</b><span class="brand-sub">Robotics</span></a>
+      <nav class="nav" aria-label="Main">
+        <a href="#check">Diagnose</a>
+        <a href="#repair">Repair</a>
+        <a href="#process">Process</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+      <a class="bar-cta" href="#enquire">Get a quote <span aria-hidden="true">↗</span></a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mobileMenu" aria-label="Open menu"><span></span><span></span></button>
+    </div>
+    <nav class="mobile-menu" id="mobileMenu" aria-label="Sections">
+      <a href="#check">Diagnose</a>
+      <a href="#repair">Repair</a>
+      <a href="#process">Process</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+  </header>
+
+  <div class="hud-chapter" aria-hidden="true">
+    <span class="hud-name" id="chName">Intro</span>
+    <i><b id="chBar"></b></i>
+  </div>
+
+  <main>
+    <!-- ===== Chapter 1: hero, the camera flies into the robot's leg ===== -->
+    <section class="hero" id="hero" data-chapter="Intro">
+      <div class="hero-pin">
+        <div class="hero-title" id="heroTitle">
+          <p class="status"><span class="pulse" aria-hidden="true"></span>Taking repair jobs now</p>
+          
+          <h1 class="hero-word"><span class="sr-only">VATEL Robotics, independent robot repair in Singapore</span><span aria-hidden="true">VATEL</span></h1>
+          <p class="hero-small" aria-hidden="true">Robotics · Singapore</p>
+          <p class="hero-place">Independent repair for quadrupeds, humanoids and robot arms</p>
+        </div>
+
+        <div class="hero-stage" id="heroStage">
+          <svg class="hero-art" id="heroArt" viewBox="150 120 960 470" aria-hidden="true" preserveAspectRatio="xMidYMax meet">
+            <g class="art-grid">
+              <path d="M0 160H1200M0 260H1200M0 360H1200M0 460H1200M200 0V640M400 0V640M600 0V640M800 0V640M1000 0V640"/>
+            </g>
+            <g class="art-far">
+              <line x1="520" y1="300" x2="478" y2="425" class="o" stroke-width="34"/><line x1="520" y1="300" x2="478" y2="425" class="i" stroke-width="31"/>
+              <line x1="478" y1="425" x2="528" y2="552" class="o" stroke-width="26"/><line x1="478" y1="425" x2="528" y2="552" class="i" stroke-width="23"/>
+              <line x1="790" y1="300" x2="748" y2="425" class="o" stroke-width="34"/><line x1="790" y1="300" x2="748" y2="425" class="i" stroke-width="31"/>
+              <line x1="748" y1="425" x2="798" y2="552" class="o" stroke-width="26"/><line x1="748" y1="425" x2="798" y2="552" class="i" stroke-width="23"/>
+              <circle cx="478" cy="425" r="18"/><circle cx="748" cy="425" r="18"/>
+              <circle cx="528" cy="552" r="11"/><circle cx="798" cy="552" r="11"/>
+            </g>
+            <g class="art-body">
+              <rect x="400" y="214" width="430" height="100" rx="30"/>
+              <path d="M440 244h340M440 284h120"/>
+              <path d="M600 214v-26h70v26"/>
+            </g>
+            <g class="art-head" id="heroHead">
+              <rect x="826" y="230" width="104" height="66" rx="22"/>
+              <circle cx="902" cy="263" r="12"/>
+              <circle class="eye" id="heroEye" cx="902" cy="263" r="4.5"/>
+              <circle cx="878" cy="312" r="10"/>
+            </g>
+            <g class="art-near">
+              <line x1="470" y1="300" x2="420" y2="430" class="o" stroke-width="38"/><line x1="470" y1="300" x2="420" y2="430" class="i" stroke-width="35"/>
+              <line x1="420" y1="430" x2="472" y2="556" class="o" stroke-width="28"/><line x1="420" y1="430" x2="472" y2="556" class="i" stroke-width="25"/>
+              <line x1="745" y1="300" x2="695" y2="430" class="o" stroke-width="38"/><line x1="745" y1="300" x2="695" y2="430" class="i" stroke-width="35"/>
+              <line x1="695" y1="430" x2="747" y2="556" class="o" stroke-width="28"/><line x1="695" y1="430" x2="747" y2="556" class="i" stroke-width="25"/>
+              <circle cx="470" cy="300" r="32"/><circle class="dot" cx="470" cy="300" r="7"/>
+              <circle cx="745" cy="300" r="32"/><circle class="dot" cx="745" cy="300" r="7"/>
+              <circle cx="420" cy="430" r="22"/><circle class="dot" cx="420" cy="430" r="5"/>
+              <circle cx="695" cy="430" r="22"/><circle class="dot" cx="695" cy="430" r="5"/>
+              <circle cx="472" cy="556" r="13"/><circle cx="747" cy="556" r="13"/>
+            </g>
+            <path class="art-ground" d="M120 569H1080"/>
+
+            <!-- Scanner: the band behind the beam shows the robot's insides -->
+            <defs>
+              <linearGradient id="xrFade" x1="0" x2="1"><stop offset="0" class="st-w"/><stop offset=".35" class="st-w2"/><stop offset="1" class="st-k"/></linearGradient>
+              <linearGradient id="beamGrad" x1="0" x2="1"><stop offset="0" class="st-a"/><stop offset="1" class="st-a0"/></linearGradient>
+              <mask id="xrMask" maskUnits="userSpaceOnUse" x="100" y="100" width="1060" height="520">
+                <rect id="xrBand" x="-600" y="100" width="320" height="520"/>
+              </mask>
+            </defs>
+            <g class="xray" mask="url(#xrMask)">
+              <path class="xr-grid" d="M0 160H1200M0 260H1200M0 360H1200M0 460H1200M200 0V640M400 0V640M600 0V640M800 0V640M1000 0V640"/>
+              <path class="xr-far" d="M520 300L478 425L528 552M790 300L748 425L798 552"/>
+              <rect x="400" y="214" width="430" height="100" rx="30"/>
+              <rect x="826" y="230" width="104" height="66" rx="22"/>
+              <rect x="440" y="232" width="150" height="46" rx="6"/>
+              <path d="M470 232v46M500 232v46M530 232v46M560 232v46"/>
+              <rect x="640" y="232" width="110" height="46" rx="6"/>
+              <rect x="656" y="244" width="24" height="22" rx="3"/>
+              <path d="M690 248h44M690 262h30M590 255h50M750 255h76"/>
+              <circle cx="902" cy="263" r="18"/>
+              <path d="M470 300L420 430L472 556M745 300L695 430L747 556"/>
+              <circle cx="470" cy="300" r="22"/><circle cx="470" cy="300" r="10"/>
+              <circle cx="745" cy="300" r="22"/><circle cx="745" cy="300" r="10"/>
+              <circle cx="420" cy="430" r="13"/><circle cx="695" cy="430" r="13"/>
+              <circle cx="472" cy="556" r="6"/><circle cx="747" cy="556" r="6"/>
+              <path class="xr-cable" d="M767 286c30 40 10 90-46 132"/>
+              <path class="xr-cable" d="M492 286c30 40 10 90-46 132"/>
+              <path class="xr-bad" d="M481 371v28M467 385h28M471 375l20 20M491 375l-20 20"/>
+            </g>
+
+            <!-- What the scanner found -->
+            <g class="fault">
+              <path class="fault-cable" d="M492 286c30 40 10 90-46 132"/>
+              <circle class="fault-ring" cx="481" cy="385" r="12"/>
+              <circle class="fault-ring r2" cx="481" cy="385" r="12"/>
+              <circle class="fault-core" cx="481" cy="385" r="5"/>
+              <path class="lock" d="M444 362v-14h14M504 348h14v14M518 408v14h-14M458 422h-14v-14"/>
+            </g>
+
+            <g class="pings">
+              <circle class="ping" data-x="878" cx="878" cy="263" r="26"/>
+              <circle class="ping" data-x="745" cx="745" cy="300" r="24"/>
+              <circle class="ping" data-x="747" cx="747" cy="556" r="12"/>
+              <circle class="ping" data-x="695" cx="695" cy="430" r="16"/>
+              <circle class="ping" data-x="615" cx="615" cy="264" r="30"/>
+              <circle class="ping bad" data-x="481" cx="481" cy="385" r="16"/>
+              <circle class="ping" data-x="472" cx="472" cy="556" r="12"/>
+              <circle class="ping" data-x="470" cx="470" cy="300" r="24"/>
+              <circle class="ping" data-x="420" cx="420" cy="430" r="16"/>
+            </g>
+
+            <g class="beam" id="beam" transform="translate(-600 0)">
+              <rect class="beam-trail" x="0" y="150" width="240" height="430"/>
+              <rect class="beam-line" x="-1.5" y="150" width="3" height="430"/>
+              <circle class="beam-cap" cx="0" cy="150" r="4"/><circle class="beam-cap" cx="0" cy="580" r="4"/>
+            </g>
+          </svg>
+        </div>
+
+        <div class="hero-foot" id="heroFoot">
+          <ul class="facts">
+            <li>Free first look</li>
+            <li>Written quote</li>
+            <li>Target 14 days</li>
+            <li>Any brand</li>
+          </ul>
+          <a class="scroll-cue" href="#story">Scroll to explore <span aria-hidden="true">↓</span></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Chapter 2: the diagnosis, the leg comes apart as you scroll ===== -->
+    <section class="story" id="story" data-step="0" data-chapter="Diagnosis" aria-label="Where robot faults usually are">
+      <div class="story-pin">
+        <div class="story-text">
+          <div class="story-panes">
+            <div class="pane on" data-pane="0">
+              <h2>Robot down?<br><em>We'll get it walking again.</em></h2>
+              <p>Most faults live in a handful of places. We check every one, in software and hardware, before anything is opened up.</p>
+              <p class="hint">Scroll to take it apart.</p>
+            </div>
+            <div class="pane" data-pane="1">
+              <h2>Joint motors.</h2>
+              <p>Overheating, grinding, or a joint that won't hold its torque. We test each motor and rebuild or replace it.</p>
+            </div>
+            <div class="pane" data-pane="2">
+              <h2>Cable harness.</h2>
+              <p>The most common fault after a fall: a pinched or worn cable inside the leg. Quick to fix once it's found.</p>
+            </div>
+            <div class="pane" data-pane="3">
+              <h2>Encoders.</h2>
+              <p>A joint that drifts or jerks often has an encoder or calibration problem, and that's often fixed in software alone.</p>
+            </div>
+            <div class="pane" data-pane="4">
+              <h2>Shells &amp; feet.</h2>
+              <p>Worn foot pads, cracked covers and bent brackets. We design and 3D-print parts that are hard to get.</p>
+            </div>
+          </div>
+          <ul class="story-tabs">
+            <li><button type="button" data-tab="1">Motors</button></li>
+            <li><button type="button" data-tab="2">Cables</button></li>
+            <li><button type="button" data-tab="3">Encoders</button></li>
+            <li><button type="button" data-tab="4">Shells</button></li>
+          </ul>
+          <div class="story-meter" aria-hidden="true"><span id="storyMeter"></span></div>
+        </div>
+
+        <figure class="story-art">
+          <svg viewBox="0 0 600 500" id="legArt" role="img" aria-labelledby="leg-title">
+            <title id="leg-title">Exploded drawing of a robot leg: joint motor, cable harness, encoder, and the leg shell and foot pad. Tap a part to read about it.</title>
+            <g class="ex" data-part="4" data-dx="0" data-dy="0">
+              <line x1="170" y1="110" x2="300" y2="235" class="o" stroke-width="42"/><line x1="170" y1="110" x2="300" y2="235" class="i" stroke-width="39"/>
+              <path class="ln" d="M196 120l78 76"/>
+            </g>
+            <g class="ex" data-part="4" data-dx="26" data-dy="44">
+              <line x1="300" y1="235" x2="215" y2="360" class="o" stroke-width="28"/><line x1="300" y1="235" x2="215" y2="360" class="i" stroke-width="25"/>
+            </g>
+            <g class="ex" data-part="2" data-dx="52" data-dy="-42">
+              <path class="cable" d="M196 86c58 22 96 70 116 128"/>
+              <circle class="plug" cx="196" cy="86" r="5"/><circle class="plug" cx="312" cy="214" r="5"/>
+              <text class="lbl" x="318" y="128">Cable harness</text>
+              <text class="lbl-note" x="318" y="148">fault found</text>
+            </g>
+            <g class="ex" data-part="1" data-dx="-60" data-dy="-48">
+              <circle class="pt" cx="170" cy="110" r="38"/><circle class="pt" cx="170" cy="110" r="22"/><circle class="dot" cx="170" cy="110" r="7"/>
+              <path class="ln" d="M170 72v-8M170 148v8M132 110h-8M208 110h8"/>
+              <text class="lbl" x="216" y="66">Joint motor</text>
+            </g>
+            <g class="ex" data-part="3" data-dx="78" data-dy="8">
+              <circle class="pt" cx="300" cy="235" r="30"/><circle class="pt" cx="300" cy="235" r="15"/><circle class="dot" cx="300" cy="235" r="5"/>
+              <path class="ln" d="M300 220v30M285 235h30"/>
+              <text class="lbl" x="342" y="240">Encoder</text>
+            </g>
+            <g class="ex" data-part="4" data-dx="26" data-dy="96">
+              <circle class="pt" cx="215" cy="360" r="20"/><circle class="dot" cx="215" cy="360" r="5"/>
+              <path class="ln" d="M184 386h62"/>
+              <text class="lbl" x="252" y="366">Shell &amp; foot pad</text>
+            </g>
+          </svg>
+          <figcaption><span>Exploded view · rear left leg</span><span>Tap a part</span></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ===== Chapter 3: symptom checker ===== -->
+    <section class="section check light" id="check" data-chapter="Quick check">
+      <div class="wrap">
+        <header class="sec-head reveal">
+          <h2>What's it <em>doing?</em></h2>
+          <p class="sec-lede">Pick the closest symptom. We'll show you what it usually is, and you can send it straight to us.</p>
+        </header>
+
+        <div class="checker reveal">
+          <div class="sym-list" role="radiogroup" aria-label="Symptom" id="symList"></div>
+          <div class="sym-result" id="symResult" aria-live="polite">
+            <div class="sym-head">
+              <span class="mono">Likely diagnosis</span>
+            </div>
+            <h3 id="symTitle">Won't power on</h3>
+            <p class="mono sym-label">Likely causes</p>
+            <ol class="sym-causes" id="symCauses"></ol>
+            <button class="btn" type="button" id="symSend">Send this to us <span aria-hidden="true">→</span></button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Chapter 4: repair services ===== -->
+    <section class="section" id="repair" data-chapter="Services">
+      <div class="wrap">
+        <header class="sec-head reveal">
+          <h2>What we <em>do.</em></h2>
+          <p class="sec-lede">Many "broken" robots have a firmware or calibration problem. We look at both before anything gets opened up.</p>
+        </header>
+
+        <ul class="services">
+          <li class="reveal">
+            <h3>Diagnosis</h3>
+            <p>Video call first, then hands-on testing. You get a clear fault report and a quote.</p>
+            <span class="svc-meta">First look free</span>
+          </li>
+          <li class="reveal">
+            <h3>Hardware repair</h3>
+            <p>Joint motors, encoders, cables and connectors, battery packs, and shells or brackets broken in falls.</p>
+            <span class="svc-meta">Quoted per job</span>
+          </li>
+          <li class="reveal">
+            <h3>Software &amp; firmware</h3>
+            <p>Firmware updates, SDK and ROS 2 setup, joint and sensor calibration, network and controller pairing.</p>
+            <span class="svc-meta">Often remote</span>
+          </li>
+          <li class="reveal">
+            <h3>Setup &amp; training</h3>
+            <p>New robot arriving? We commission and test it, then train your team on safe operation and the developer tools.</p>
+            <span class="svc-meta">On site</span>
+          </li>
+          <li class="reveal">
+            <h3>Maintenance plans</h3>
+            <p>Scheduled check-ups, priority response and remote support for teams that run their robots every week.</p>
+            <a class="svc-meta link" href="#enquire" data-help="Maintenance plan">Ask about a plan ↗</a>
+          </li>
+        </ul>
+
+        <p class="fleet reveal"><span>We work on</span> quadrupeds, humanoids, robot arms and grippers, dexterous hands, mobile bases, lidar and onboard computers, delivery and cleaning robots. <em>Not listed? Ask anyway.</em></p>
+      </div>
+    </section>
+
+    <!-- ===== Chapter 5: process ===== -->
+    <section class="section light" id="process" data-chapter="Process">
+      <div class="wrap">
+        <header class="sec-head reveal">
+          <h2>From enquiry to a <em>working robot.</em></h2>
+          <p class="sec-lede">You approve every step, and we photograph the robot's condition when it arrives and before it leaves.</p>
+        </header>
+        <ol class="timeline" id="timeline">
+          <li><span class="when mono">Day 0</span><h3>Tell us the problem</h3><p>Form or WhatsApp. Robot model, what it's doing, photos or videos.</p></li>
+          <li><span class="when mono">Within 2–3 working days</span><h3>Free first look</h3><p>A short video call to narrow down the fault. Sometimes it's fixed right there.</p></li>
+          <li><span class="when mono">After diagnosis</span><h3>Written quote</h3><p>Likely cause, work, parts, cost and timeline. Nothing starts until you approve it.</p></li>
+          <li><span class="when mono">Target 14 days</span><h3>Repair &amp; test</h3><p>Repaired, tested and photographed before it goes back. If overseas parts will take longer, we tell you up front.</p></li>
+          <li><span class="when mono">+7 days</span><h3>Follow-up</h3><p>We check in to make sure it's still running well.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ===== Chapter 6: FAQ ===== -->
+    <section class="section faq-section light alt" id="faq" data-chapter="FAQ">
+      <div class="wrap faq-grid">
+        <header class="sec-head reveal">
+          <h2>Questions <em>we get.</em></h2>
+        </header>
+        <div class="faq">
+          <details>
+            <summary>What does a repair cost?</summary>
+            <p>It depends on the fault and the parts. The first look over video call is free, and you get a written quote before any paid work starts.</p>
+          </details>
+          <details>
+            <summary>What if you can't fix it?</summary>
+            <p>We'll tell you honestly and explain what we found. You don't pay a repair fee for a repair we couldn't complete.</p>
+          </details>
+          <details>
+            <summary>My robot is still under warranty. Can you help?</summary>
+            <p>We can help diagnose it and advise you. Opening it may affect the manufacturer's warranty, so we talk through the options with you before touching any hardware.</p>
+          </details>
+          <details>
+            <summary>Where do you get spare parts?</summary>
+            <p>From manufacturers and established suppliers where possible. For brackets, covers and other structural parts, we can design and 3D-print replacements.</p>
+          </details>
+          <details>
+            <summary>Do you work with universities and companies?</summary>
+            <p>Yes, they're our main customers. We can work with your procurement process and provide formal quotes and invoices.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Chapter 7: enquiry ===== -->
+    <section class="enquire" id="enquire" data-chapter="Enquire">
+      <div class="wrap enquire-grid">
+        <header class="enquire-head">
+          <h2>Let's get it <em>walking again.</em></h2>
+          <p>Repair, diagnosis or ongoing support. We usually reply within 2–3 working days.</p>
+          <div class="wa-line" hidden>
+            <p>Faster on WhatsApp: send photos or videos of the problem straight to us.</p>
+            <a class="wa-link js-whatsapp" href="#enquire" data-wa-text="Hi VATEL Robotics, my robot needs help. Robot model: ">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg>Chat on WhatsApp <span aria-hidden="true">↗</span>
+            </a>
+            <p class="wa-number" id="waNumber" hidden></p>
+          </div>
+        </header>
+
+        <form class="form" id="enquiryForm" novalidate>
+          <div class="form-head">
+            <span>Job card</span>
+            <span class="mono" id="jobRef">VR-NEW</span>
+          </div>
+
+          <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+          <fieldset class="field">
+            <legend>What do you need?</legend>
+            <div class="seg" id="helpSeg">
+              <label><input type="radio" name="help_type" value="Repair" checked><span>Repair</span></label>
+              <label><input type="radio" name="help_type" value="Diagnosis only"><span>Diagnosis</span></label>
+              <label><input type="radio" name="help_type" value="Software or firmware help"><span>Software</span></label>
+              <label><input type="radio" name="help_type" value="Setup and training"><span>Setup</span></label>
+              <label><input type="radio" name="help_type" value="Maintenance plan"><span>Maintenance</span></label>
+            </div>
+          </fieldset>
+
+          <div class="row">
+            <div class="field">
+              <label for="f-name">Your name</label>
+              <input id="f-name" name="name" type="text" autocomplete="name" required>
+            </div>
+            <div class="field">
+              <label for="f-org">Organisation <span class="opt">(optional)</span></label>
+              <input id="f-org" name="organisation" type="text" autocomplete="organization" placeholder="Lab, university or company">
+            </div>
+          </div>
+
+          <div class="row">
+            <div class="field">
+              <label for="f-email">Email</label>
+              <input id="f-email" name="email" type="email" autocomplete="email" required>
+            </div>
+            <div class="field">
+              <label for="f-phone">Phone or WhatsApp <span class="opt">(optional)</span></label>
+              <input id="f-phone" name="phone" type="tel" autocomplete="tel" placeholder="+65">
+            </div>
+          </div>
+
+          <div class="row">
+            <div class="field">
+              <label for="f-robot">Robot brand and model</label>
+              <input id="f-robot" name="robot" type="text" required placeholder="e.g. Unitree Go2">
+            </div>
+            <fieldset class="field">
+              <legend>Under manufacturer's warranty?</legend>
+              <div class="chips">
+                <label class="chip"><input type="radio" name="warranty" value="Yes"><span>Yes</span></label>
+                <label class="chip"><input type="radio" name="warranty" value="No"><span>No</span></label>
+                <label class="chip"><input type="radio" name="warranty" value="Not sure" checked><span>Not sure</span></label>
+              </div>
+            </fieldset>
+          </div>
+
+          <div class="field">
+            <label for="f-msg" id="msgLabel">What's happening?</label>
+            <textarea id="f-msg" name="message" rows="4" required placeholder="What does the robot do (or not do)? When did it start? Any error codes, falls or recent changes?"></textarea>
+          </div>
+
+          <label class="consent">
+            <input id="f-consent" type="checkbox" name="consent" value="Agreed" required>
+            <span>I agree to VATEL Robotics using these details to reply to my enquiry, as described in the <a href="privacy.html">privacy notice</a>.</span>
+          </label>
+
+          <div class="form-foot">
+            <button class="btn" type="submit" id="submitBtn">Send enquiry <span aria-hidden="true">→</span></button>
+            <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap">
+      <p class="foot-word" aria-hidden="true">VATEL</p>
+      <div class="foot-row">
+        <a class="brand" href="#top"><b>VATEL</b>Robotics</a>
+        <nav class="foot-links" aria-label="Footer">
+          <a href="#check">Diagnose</a>
+          <a href="#repair">Repair</a>
+          <a href="#process">Process</a>
+          <a href="#enquire">Enquire</a>
+          <a href="privacy.html">Privacy</a>
+        </nav>
+      </div>
+      <p class="foot-copy">© <span id="year">2026</span> VATEL Robotics, Singapore. Independent service provider, not affiliated with the manufacturers named on this site. Product names belong to their owners.</p>
+    </div>
+  </footer>
+
+  <a class="fab js-whatsapp" hidden href="#enquire" data-wa-text="Hi VATEL Robotics, I'd like to ask about a robot repair." aria-label="Chat on WhatsApp">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg>
+  </a>
+
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-wa" viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.8-1.4.1-.2 0-.3 0-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z" fill="currentColor"/></symbol>
+  </svg>
+</body>
+</html>
