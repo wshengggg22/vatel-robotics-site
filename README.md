@@ -10,7 +10,7 @@ Plain HTML, CSS and JavaScript. There is no build step and nothing to install.
 
 | File | What it is |
 |---|---|
-| `index.html` | Home page: scanner intro, leg diagnosis, symptom checker, services, process, FAQ, enquiry form |
+| `index.html` | Home page: scanner intro, leg diagnosis, symptom checker, services, founder story, process, FAQ, enquiry form |
 | `privacy.html` | PDPA privacy notice linked from the form |
 | `styles.css` | All styles |
 | `main.js` | Scroll scenes, hero scanner animation, symptom checker, form checks and sending |
@@ -29,7 +29,7 @@ A yellow "Setup needed" reminder shows at the top of the page while a setting is
 ## Making changes
 
 1. Edit the files and preview locally (below).
-2. **Bump the version tag** on the CSS and JS links in `index.html` and `privacy.html` (e.g. `styles.css?v=15` → `?v=16`, same for `config.js` and `main.js`). Otherwise returning visitors may keep an old copy cached and see a broken page.
+2. **Bump the version tag** on the CSS and JS links in `index.html` and `privacy.html` (e.g. `styles.css?v=16` → `?v=17`, same for `config.js` and `main.js`). Otherwise returning visitors may keep an old copy cached and see a broken page.
 3. Commit and push to `main`. Vercel publishes it automatically within a minute or two.
 
 ## Preview locally

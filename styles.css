@@ -400,7 +400,17 @@ p { margin: 0; }
 @media (max-width: 960px) { .services { grid-template-columns: 1fr 1fr; } .services li:last-child { grid-column: auto; } }
 @media (max-width: 600px) { .services { grid-template-columns: 1fr; } .services li { min-height: 0; } }
 
-/* ---------- 5. timeline ---------- */
+/* ---------- 5. founder story ---------- */
+.about { background: var(--bg-2); }
+.about-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); gap: 56px; align-items: start; }
+.about-grid .sec-head { margin-bottom: 0; }
+.about-body p { max-width: 38rem; }
+.about-body p + p { margin-top: 14px; }
+.about-body .about-lead { font-size: clamp(1.2rem, 2vw, 1.5rem); line-height: 1.45; font-weight: 500; color: var(--fg); margin-bottom: 22px; }
+.about-facts { margin-top: 30px; }
+@media (max-width: 860px) { .about-grid { grid-template-columns: 1fr; gap: 26px; } }
+
+/* ---------- 6. timeline ---------- */
 .timeline { --tl: 0; list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 28px; position: relative; }
 .timeline::before, .timeline::after { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 2px; border-radius: 2px; background: var(--line-2); }
 .timeline::after { background: var(--acc); transform: scaleX(var(--tl)); transform-origin: left; }
@@ -419,7 +429,7 @@ p { margin: 0; }
   .timeline li::before { top: 4px; left: -36px; }
 }
 
-/* ---------- 6. FAQ ---------- */
+/* ---------- 7. FAQ ---------- */
 .faq-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); gap: 56px; align-items: start; }
 .faq { display: grid; gap: 10px; }
 .faq details { background: var(--panel); border: 1px solid var(--line); border-radius: var(--r); transition: border-color .25s; }
@@ -433,7 +443,7 @@ p { margin: 0; }
 .faq details p { padding: 0 44px 22px 22px; max-width: 40rem; }
 @media (max-width: 860px) { .faq-grid { grid-template-columns: 1fr; gap: 0; } }
 
-/* ---------- 7. enquiry ---------- */
+/* ---------- 8. enquiry ---------- */
 .enquire { background: var(--bg); padding: clamp(84px, 12vw, 150px) 0; position: relative; overflow: hidden; }
 .enquire::before { content: ""; position: absolute; inset: 0; pointer-events: none; background:
   radial-gradient(ellipse 50% 60% at 15% 30%, rgba(110,224,189,.08), transparent 70%),

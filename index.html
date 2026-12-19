@@ -10,10 +10,10 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&display=swap">
-  <link rel="stylesheet" href="styles.css?v=15">
+  <link rel="stylesheet" href="styles.css?v=16">
   <script>document.documentElement.classList.add("js");</script>
-  <script src="config.js?v=15"></script>
-  <script src="main.js?v=15" defer></script>
+  <script src="config.js?v=16"></script>
+  <script src="main.js?v=16" defer></script>
 </head>
 <body>
   <div class="setup-banner" id="setupBanner" hidden>
@@ -37,6 +37,7 @@
       <nav class="nav" aria-label="Main">
         <a href="#check">Diagnose</a>
         <a href="#repair">Repair</a>
+        <a href="#about">About</a>
         <a href="#process">Process</a>
         <a href="#faq">FAQ</a>
       </nav>
@@ -46,6 +47,7 @@
     <nav class="mobile-menu" id="mobileMenu" aria-label="Sections">
       <a href="#check">Diagnose</a>
       <a href="#repair">Repair</a>
+      <a href="#about">About</a>
       <a href="#process">Process</a>
       <a href="#faq">FAQ</a>
     </nav>
@@ -311,7 +313,26 @@
       </div>
     </section>
 
-    <!-- ===== Chapter 5: process ===== -->
+    <!-- ===== Chapter 5: founder story ===== -->
+    <section class="section about" id="about" data-chapter="Our story">
+      <div class="wrap about-grid">
+        <header class="sec-head reveal">
+          <h2>Built by people who <em>break robots too.</em></h2>
+        </header>
+        <div class="about-body reveal">
+          <p class="about-lead">VATEL Robotics was started by three NUS undergraduates. For our final-year project, we built a humanoid robot that carries plates and cutlery.</p>
+          <p>Along the way, things went wrong, as they always do in a young industry like robotics. When a part failed, finding someone in Singapore who could repair it was slow and hard.</p>
+          <p>So we started the repair service we wished we'd had: one that works on any brand, explains what went wrong, and gets your robot running again.</p>
+          <ul class="facts about-facts">
+            <li>Founded by 3 NUS students</li>
+            <li>We build humanoid robots</li>
+            <li>Based in Singapore</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Chapter 6: process ===== -->
     <section class="section light" id="process" data-chapter="Process">
       <div class="wrap">
         <header class="sec-head reveal">
@@ -328,7 +349,7 @@
       </div>
     </section>
 
-    <!-- ===== Chapter 6: FAQ ===== -->
+    <!-- ===== Chapter 7: FAQ ===== -->
     <section class="section faq-section light alt" id="faq" data-chapter="FAQ">
       <div class="wrap faq-grid">
         <header class="sec-head reveal">
@@ -359,7 +380,7 @@
       </div>
     </section>
 
-    <!-- ===== Chapter 7: enquiry ===== -->
+    <!-- ===== Chapter 8: enquiry ===== -->
     <section class="enquire" id="enquire" data-chapter="Enquire">
       <div class="wrap enquire-grid">
         <header class="enquire-head">
@@ -457,6 +478,7 @@
         <nav class="foot-links" aria-label="Footer">
           <a href="#check">Diagnose</a>
           <a href="#repair">Repair</a>
+          <a href="#about">About</a>
           <a href="#process">Process</a>
           <a href="#enquire">Enquire</a>
           <a href="privacy.html">Privacy</a>
