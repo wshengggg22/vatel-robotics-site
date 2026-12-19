@@ -2,7 +2,7 @@
 
 Website for VATEL Robotics: independent robot repair, diagnosis and support in Singapore.
 
-**Live site:** https://vatel-robotics-site.vercel.app
+**Live site:** https://www.vatelrobotics.com
 
 Plain HTML, CSS and JavaScript. There is no build step and nothing to install.
 
@@ -16,6 +16,8 @@ Plain HTML, CSS and JavaScript. There is no build step and nothing to install.
 | `main.js` | Scroll scenes, hero scanner animation, symptom checker, form checks and sending |
 | `config.js` | **The file you edit for settings:** form key, WhatsApp number, email subject |
 | `assets/favicon.svg` | Site icon |
+| `assets/og-image.png` | Preview image shown when the link is shared (WhatsApp, Telegram, LinkedIn) |
+| `robots.txt`, `sitemap.xml` | Tell search engines which pages to index |
 
 ## Settings (`config.js`)
 
@@ -44,7 +46,8 @@ Then open http://127.0.0.1:8092.
 
 - The site is hosted on **Vercel**, connected to this repo. Every push to `main` deploys automatically.
 - GitHub Pages is turned off so there is only one copy of the site.
-- **Custom domain:** in Vercel, go to Project → Settings → Domains and add the domain. Then add the DNS records Vercel shows at the domain registrar.
+- **Domain:** `www.vatelrobotics.com` is the main address. `vatelrobotics.com` and the old `vatel-robotics-site.vercel.app` address still work. The domain is registered at Namecheap; its DNS has an A record for `@` and a CNAME for `www`, both pointing to Vercel (Project → Settings → Domains shows the exact values). HTTPS is handled by Vercel.
+- If a page is added, add it to `sitemap.xml` too.
 
 ## Credits
 
