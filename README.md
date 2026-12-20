@@ -16,6 +16,7 @@ Plain HTML, CSS and JavaScript. There is no build step and nothing to install.
 | `main.js` | Scroll scenes, hero scanner animation, symptom checker, form checks and sending |
 | `config.js` | **The file you edit for settings:** form key, WhatsApp number, email subject |
 | `assets/favicon.svg` | Site icon |
+| `assets/email-logo.png` | Logo used in our email signatures. Keep the file name, or the signatures lose their logo |
 | `assets/og-image.png` | Preview image shown when the link is shared (WhatsApp, Telegram, LinkedIn) |
 | `robots.txt`, `sitemap.xml` | Tell search engines which pages to index |
 
