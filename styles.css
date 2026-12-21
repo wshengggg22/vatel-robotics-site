@@ -400,6 +400,22 @@ p { margin: 0; }
 @media (max-width: 960px) { .services { grid-template-columns: 1fr 1fr; } .services li:last-child { grid-column: auto; } }
 @media (max-width: 600px) { .services { grid-template-columns: 1fr; } .services li { min-height: 0; } }
 
+/* ---------- 4b. from the bench (real footage) ---------- */
+.bench-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.bench-card { background: var(--panel); border: 1px solid var(--line); border-radius: var(--r); overflow: hidden; display: flex; flex-direction: column; transition: border-color .3s, transform .3s; }
+.bench-card:hover { border-color: var(--line-2); transform: translateY(-3px); }
+.bench-media { position: relative; aspect-ratio: 3 / 4; background: #0b1311; overflow: hidden; }
+.bench-media img, .bench-media video { display: block; width: 100%; height: 100%; object-fit: cover; }
+.bench-video { object-position: 50% 60%; }
+.bench-tag { position: absolute; top: 12px; left: 12px; display: inline-flex; align-items: center; gap: 7px; padding: 5px 10px; border-radius: 999px; background: rgba(5, 18, 14, .72); color: #edf5f1; font-size: .66rem; pointer-events: none; }
+.bench-tag::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #6ee0bd; }
+.bench-body { padding: 20px 22px 22px; display: flex; flex-direction: column; gap: 8px; border-top: 1px solid var(--line); }
+.bench-label { color: var(--acc); }
+.bench-body h3 { font-size: 1.2rem; color: var(--fg); }
+.bench-body p:last-child { font-size: .95rem; }
+@media (max-width: 960px) { .bench-grid { grid-template-columns: 1fr 1fr; } .bench-card:first-child { grid-row: span 2; } .bench-card:first-child .bench-media { aspect-ratio: auto; flex: 1; min-height: 360px; } }
+@media (max-width: 600px) { .bench-grid { grid-template-columns: 1fr; } .bench-card:first-child { grid-row: auto; } .bench-card:first-child .bench-media { aspect-ratio: 3 / 4; min-height: 0; } }
+
 /* ---------- 5. founder story ---------- */
 .about { background: var(--bg-2); }
 .about-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); gap: 56px; align-items: start; }

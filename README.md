@@ -17,6 +17,7 @@ Plain HTML, CSS and JavaScript. There is no build step and nothing to install.
 | `config.js` | **The file you edit for settings:** form key, WhatsApp number, email subject |
 | `assets/favicon.svg` | Site icon |
 | `assets/email-logo.png` | Logo used in our email signatures. Keep the file name, or the signatures lose their logo |
+| `assets/bench/` | Real repair photos and the ankle video for the "From the bench" section. Blur asset tags and faces before adding new ones, and strip photo location data |
 | `assets/og-image.png` | Preview image shown when the link is shared (WhatsApp, Telegram, LinkedIn) |
 | `robots.txt`, `sitemap.xml` | Tell search engines which pages to index |
 

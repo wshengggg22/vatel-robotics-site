@@ -228,6 +228,25 @@
     reveals.forEach(function (el) { el.classList.add("in"); });
   }
 
+  // Repair footage: play silently while on screen, pause when scrolled away.
+  // Without JS, or with reduced motion, the video keeps its controls and waits for a tap.
+  $$(".bench-video").forEach(function (v) {
+    if (reduceMotion || !("IntersectionObserver" in window)) { return; }
+    v.removeAttribute("controls");
+    v.muted = true;
+    new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) {
+          if (v.preload === "none") { v.preload = "auto"; }
+          var p = v.play();
+          if (p && p.catch) { p.catch(function () { v.setAttribute("controls", ""); }); }
+        } else {
+          v.pause();
+        }
+      });
+    }, { threshold: 0.4 }).observe(v);
+  });
+
   // ---------------------------------------------------------------------------
   // Symptom checker
   // ---------------------------------------------------------------------------
